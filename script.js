@@ -1,17 +1,23 @@
 
 const canvas = document.getElementById("canvas");
 const ctx = canvas.getContext("2d");
-const HEIGHT = canvas.style.height;
-const WIDTH = canvas.style.width;
+const HEIGHT = canvas.height;
+const WIDTH = canvas.width;
+const create = (amount) => new Array(amount).fill(0);
+const matrix = (rows, cols) => create(cols).map((o, i) => create(rows));
 
+
+const partFactor = 10;
+const rowsCount = HEIGHT / partFactor;
+const colsCount = WIDTH / partFactor;
+
+let gameGrid = matrix(rowsCount, colsCount);
+
+console.log(gameGrid);
 
 function draw() {
-
-  const HEIGHT = canvas.style.height
-  const WIDTH = canvas.style.width
-
-  roundedRect(ctx, 12, 12, 184, 168, 15, "blue", "blue");
-  roundedRect(ctx, 19, 19, 170, 154, 9);
+  roundedRect(ctx, 12, 12, (WIDTH - 24), (HEIGHT - 24), 10, "blue", "blue");
+  roundedRect(ctx, 6, 6, (WIDTH - 12), (HEIGHT - 12), 10, "red", "red");
   roundedRect(ctx, 53, 53, 49, 33, 10);
   roundedRect(ctx, 53, 119, 49, 16, 6);
   roundedRect(ctx, 135, 53, 49, 33, 10);
@@ -27,7 +33,10 @@ function draw() {
 
   //field
   ctx.fillStyle = "black"
-  for (let i = 0; i < 8; i++) {
+
+
+
+  for (let i = 0; i < 100; i++) {
     ctx.fillRect(51 + i * 16, 35, 4, 4);
   }
 
@@ -56,7 +65,7 @@ function draw() {
   ctx.lineTo(83, 116);
   ctx.fill();
   //
-  //
+
   ctx.fillStyle = "white"
   ctx.beginPath();
   ctx.moveTo(91, 96);
